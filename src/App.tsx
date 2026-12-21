@@ -120,9 +120,7 @@ export default function App() {
                     &#8599;
                   </a>
                 ) : (
-                  <span className="gs-row-go gs-row-go-off" aria-hidden="true">
-                    &#183;
-                  </span>
+                  <span className="gs-row-go gs-row-go-off" aria-hidden="true" />
                 )}
               </li>
             ))}
@@ -138,7 +136,7 @@ export default function App() {
           </p>
           <p>
             At Zomato I worked the support floor as a quality analyst: 1,200+ QC cases, 350+
-            associates trained, and the process gaps behind repeat customer problems. In the founder's
+            associates trained, and fixed the process gaps behind repeat customer problems. In the founder's
             office at Prorata I worked on a &#8377;25 Cr deal and on diligence for the business.
           </p>
           <p>
