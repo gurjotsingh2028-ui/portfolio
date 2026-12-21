@@ -173,7 +173,7 @@ const CSS = [
   "@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}",
   "@keyframes hrh-port{from{clip-path:inset(0 0 100% 0);filter:blur(8px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}",
   "@keyframes hrh-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
-  "@media (max-width:719px){.hrh-nav{flex-wrap:wrap;row-gap:8px}.hrh-brand{order:1}.hrh-nav>a:last-child{order:2}.hrh-links{display:flex;position:static;transform:none;order:3;flex-basis:100%;gap:.85em;font-size:12px;letter-spacing:.05em}.hrh-foot{bottom:auto;top:calc(50% + 11vh);display:block;padding-top:0}.hrh-hint{display:none}}",
+  "@media (max-width:719px){.hrh-nav{flex-wrap:wrap;row-gap:8px}.hrh-brand{order:1}.hrh-nav>a:last-child{order:2}.hrh-links{display:flex;position:static;transform:none;order:3;flex-basis:100%;gap:.85em;font-size:12px;letter-spacing:.05em}.hrh-foot{bottom:auto;top:calc(50% + 11vh);display:block;padding-top:0}.hrh-hint{display:none}.hrh-nav a:not(.hrh-brand){display:inline-flex;align-items:center;min-height:36px;padding:0 2px}}",
   "@media (prefers-reduced-motion:reduce){.hrh-root[data-ready=true] .hrh-ch,.hrh-root[data-ready=true] .hrh-port,.hrh-root[data-ready=true] .hrh-fade{animation:none}}",
 ].join("")
 
