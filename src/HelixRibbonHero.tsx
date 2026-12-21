@@ -152,6 +152,9 @@ const CSS = [
   ".hrh-nav{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:var(--hrh-g);padding-top:calc(var(--hrh-g) * .7);padding-bottom:calc(var(--hrh-g) * .7);background:var(--hrh-bg);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1}",
   ".hrh-nav a{color:inherit;text-decoration:none}",
   ".hrh-nav a:hover{opacity:.7}",
+  ".hrh-brand{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 -12px -4px;padding:0 4px;font-size:clamp(16px,1.9vw,24px);letter-spacing:-.01em;transition:opacity .18s ease}",
+  ".hrh-brand:hover,.hrh-brand:focus-visible{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}",
+  "@media (max-width:640px){.hrh-brand{font-size:18px}}",
   ".hrh-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.7em;white-space:nowrap}",
   ".hrh-links span{opacity:.75}",
   ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--hrh-g)}",
@@ -625,7 +628,7 @@ export default function HelixRibbonHero({
         </div>
 
         <nav className="hrh-nav hrh-fade" aria-label="Main">
-          <a href="#">{brand}</a>
+          <a className="hrh-brand" href="#" aria-label={brand + " - back to top"}>{brand}</a>
           <div className="hrh-links">
             {links.map((l, i) => (
               <React.Fragment key={l.label}>
