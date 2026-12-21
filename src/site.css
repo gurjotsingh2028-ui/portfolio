@@ -68,6 +68,23 @@ a { color: inherit; }
   line-height: 1.1;
 }
 .gs-row-title a { text-decoration: none; }
+/* every standalone link is a real tap target: 40px minimum */
+.gs-row-title a,
+.gs-now-title a,
+.gs-case-go,
+#contact p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.gs-row-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+}
+
 .gs-row-title a:hover { color: var(--gs-accent); }
 .gs-row-line {
   margin: 0;
