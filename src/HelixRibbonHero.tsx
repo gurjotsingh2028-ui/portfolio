@@ -18,6 +18,8 @@ export type HelixProject = {
   src: string
   /** Caption under the card in the closing grid. */
   title: string
+  /** Optional link: makes the card a real anchor into the case study. */
+  href?: string
 }
 
 export interface HelixRibbonHeroProps {
@@ -162,7 +164,9 @@ const CSS = [
   ".hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-count{position:absolute;left:0;top:0;z-index:3;font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
-  ".hrh-card{position:absolute;left:0;top:0;opacity:0}",
+  ".hrh-card{position:absolute;left:0;top:0;opacity:0;pointer-events:none;text-decoration:none;color:inherit}",
+  'a.hrh-card[style*="opacity: 1"]{pointer-events:auto;cursor:pointer}',
+  "a.hrh-card:focus-visible{outline:2px solid currentColor;outline-offset:4px}",
   ".hrh-card-img{position:relative;overflow:hidden;background:#eee}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
   ".hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}",
@@ -607,19 +611,30 @@ export default function HelixRibbonHero({
         </div>
 
         <div ref={gridRef} className="hrh-grid">
-          {tiles.map((pr, i) => (
-            <div key={i} className="hrh-card">
-              <div className="hrh-card-img">
-                <img src={pr.src} alt={pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
-              </div>
-              <div className="hrh-cap" style={{ opacity: 0 }}>
-                <span>{pr.title}</span>
-                <span>
-                  {i + 1}/{tiles.length}
-                </span>
-              </div>
-            </div>
-          ))}
+          {tiles.map((pr, i) => {
+            const inner = (
+              <>
+                <div className="hrh-card-img">
+                  <img src={pr.src} alt={pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
+                </div>
+                <div className="hrh-cap" style={{ opacity: 0 }}>
+                  <span>{pr.title}</span>
+                  <span>
+                    {i + 1}/{tiles.length}
+                  </span>
+                </div>
+              </>
+            )
+            return pr.href ? (
+              <a key={i} className="hrh-card" href={pr.href} aria-label={pr.title}>
+                {inner}
+              </a>
+            ) : (
+              <div key={i} className="hrh-card">
+                {inner}
+              </div>
+            )
+          })}
         </div>
 
         <div ref={footRef} className="hrh-foot">
