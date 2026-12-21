@@ -221,3 +221,5 @@ a { color: inherit; }
 @media (max-width: 760px) {
   .gs-now-strip { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
+.gs-case-fig.is-tall img { object-fit: contain; background: #f6efe3; }
+@media (max-width: 760px) { .gs-case-fig.is-tall img { aspect-ratio: 3 / 4; } }

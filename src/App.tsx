@@ -28,6 +28,8 @@ type Case = {
   tag?: string
   paras: string[]
   next: string
+  /** Tall screenshot: show it whole instead of cropping to the frame. */
+  tall?: boolean
 }
 
 const cases: Case[] = [
@@ -40,6 +42,7 @@ const cases: Case[] = [
     alt: 'The Vyapar Voice app open on its voice entry screen',
     cap: 'The live app, 21 December 2026',
     href: 'https://vyapar.gurjotsingh.me/vyapar-voice/',
+    tall: true,
     paras: [
       'A kirana owner keeps udhaar in a paper notebook. The same man spends all day sending voice notes on WhatsApp, so his phone is the thing he already trusts. His accounts were the only part of the shop that still needed a pen.',
       'So I built the khata that listens. He says the entry in Hindi, Ramesh ko 500 udhaar diya, and the app writes it back to him. Nothing saves until he confirms it. After that it keeps a running balance for each customer, a dues list, and a CSV the accountant can open.',
@@ -296,7 +299,7 @@ export default function App() {
                   <span className="gs-case-tag">{c.tag}</span>
                 )}
               </header>
-              <figure className="gs-case-fig">
+              <figure className={c.tall ? "gs-case-fig is-tall" : "gs-case-fig"}>
                 <img src={c.img} alt={c.alt} loading="lazy" />
                 <figcaption>{c.cap}</figcaption>
               </figure>
