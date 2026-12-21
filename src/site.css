@@ -208,7 +208,6 @@ a { color: inherit; }
   .gs-case-head { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .gs-case-num { display: none; }
   .gs-case-go, .gs-case-tag { justify-self: start; }
-  .gs-case-fig img { aspect-ratio: 4 / 3; object-fit: cover; }
 }
 
 /* ---- building now ---- */
