@@ -34,7 +34,7 @@ const work: Row[] = [
   },
   {
     title: 'AllHome lead engine',
-    line: 'Lead list to human conversation: enrich, match to brand, draft the first touch, score it, route it to a person. The assignment that turned into the internship.',
+    line: 'Lead list to human conversation: enrich, match to brand, draft the first touch, score it, route it to a person. The assignment behind the internship.',
   },
   {
     title: 'Consulting site',
@@ -48,7 +48,7 @@ const work: Row[] = [
   },
   {
     title: 'Modi Illva case',
-    line: 'A process study and an AI opportunity case for Modi Illva, built as a deck and defended in a team interview.',
+    line: 'A process study and an AI opportunity case for Modi Illva, built as a team deck for the ELP submission.',
   },
   {
     title: 'Humyn Labs floor',
@@ -57,12 +57,12 @@ const work: Row[] = [
   },
   {
     title: 'Verdicts',
-    line: 'A myth-or-fact game: 119 nutrition and fitness questions, streaks, ranks. Built with Akhil Surabattula for AI in Business 2. Live.',
+    line: 'A myth-or-fact game: nutrition and fitness questions, streaks and ranks. Built with Akhil Surabattula for AI in Business 2. Live.',
     href: 'https://verdicts.games',
   },
   {
     title: 'AllHome reel',
-    line: 'A 40-second consumer film for AllHome: a house telling its own story, shot by shot.',
+    line: 'A 40-second consumer film for AllHome, cut for the internship assignment.',
   },
 ]
 
@@ -137,10 +137,9 @@ export default function App() {
             person who has to use it.
           </p>
           <p>
-            At Zomato I worked the support floor, first as an associate and then as a quality analyst:
-            1,200+ QC cases, 350+ associates trained, a rebuilt training loop for new hires. In the
-            founder's office at Prorata I helped drive a &#8377;25 Cr ad-to-equity partnership with HT
-            Media Ventures and ran city-level go-to-market for a launch across Delhi NCR.
+            At Zomato I worked the support floor as a quality analyst: 1,200+ QC cases, 350+
+            associates trained, and the process gaps behind repeat customer problems. In the founder's
+            office at Prorata I worked on a &#8377;25 Cr deal and on diligence for the business.
           </p>
           <p>
             I'm at Masters' Union in Gurugram for my MBA, finishing in 2028. From January 2027 I'm at
