@@ -159,6 +159,8 @@ const CSS = [
   "@media (max-width:640px){.hrh-brand{font-size:18px}}",
   ".hrh-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.7em;white-space:nowrap}",
   ".hrh-links span{opacity:.75}",
+  ".hrh-prev{margin-left:auto;margin-right:1.1em;font-size:11px;letter-spacing:.09em;opacity:.68;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity .18s ease}",
+  ".hrh-prev:hover,.hrh-prev:focus-visible{opacity:1}",
   ".hrh-foot{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:var(--hrh-g)}",
   ".hrh-bio{margin:0;max-width:24em;font-size:clamp(14px,1.3vw,19px);font-weight:600;line-height:1.22;letter-spacing:-0.01em}",
   ".hrh-hint{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}",
@@ -173,7 +175,7 @@ const CSS = [
   "@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}",
   "@keyframes hrh-port{from{clip-path:inset(0 0 100% 0);filter:blur(8px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}",
   "@keyframes hrh-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
-  "@media (max-width:719px){.hrh-nav{flex-wrap:wrap;row-gap:8px}.hrh-brand{order:1}.hrh-nav>a:last-child{order:2}.hrh-links{display:flex;position:static;transform:none;order:3;flex-basis:100%;gap:.85em;font-size:12px;letter-spacing:.05em}.hrh-foot{bottom:auto;top:calc(50% + 11vh);display:block;padding-top:0}.hrh-hint{display:none}.hrh-nav a:not(.hrh-brand){display:inline-flex;align-items:center;min-height:36px;padding:0 2px}}",
+  "@media (max-width:719px){.hrh-nav{flex-wrap:wrap;row-gap:8px}.hrh-brand{order:1}.hrh-nav>a:last-child{order:2}.hrh-prev{order:2;margin-right:10px;font-size:10px;letter-spacing:.08em}.hrh-links{display:flex;position:static;transform:none;order:3;flex-basis:100%;gap:.85em;font-size:12px;letter-spacing:.05em}.hrh-foot{bottom:auto;top:calc(50% + 11vh);display:block;padding-top:0}.hrh-hint{display:none}.hrh-nav a:not(.hrh-brand){display:inline-flex;align-items:center;min-height:36px;padding:0 2px}}",
   "@media (prefers-reduced-motion:reduce){.hrh-root[data-ready=true] .hrh-ch,.hrh-root[data-ready=true] .hrh-port,.hrh-root[data-ready=true] .hrh-fade{animation:none}}",
 ].join("")
 
@@ -652,6 +654,7 @@ export default function HelixRibbonHero({
               </React.Fragment>
             ))}
           </div>
+          <a className="hrh-prev" href="/previous/">Previous site</a>
           <a href={cta.href}>{cta.label}</a>
         </nav>
       </div>
