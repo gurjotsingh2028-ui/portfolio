@@ -654,7 +654,7 @@ export default function HelixRibbonHero({
               </React.Fragment>
             ))}
           </div>
-          <a className="hrh-prev" href="/previous/">Previous site</a>
+          <a className="hrh-prev" href="/previous/">Portfolio</a>
           <a href={cta.href}>{cta.label}</a>
         </nav>
       </div>
