@@ -157,7 +157,7 @@ const CSS = [
   ".hrh-brand{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 -12px -4px;padding:0 4px;font-size:clamp(16px,1.9vw,24px);letter-spacing:-.01em;transition:opacity .18s ease}",
   ".hrh-brand:hover,.hrh-brand:focus-visible{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}",
   "@media (max-width:640px){.hrh-brand{font-size:18px}}",
-  ".hrh-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:.7em;white-space:nowrap}",
+  ".hrh-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.7em;white-space:nowrap}",
   ".hrh-links span{opacity:.75}",
   ".hrh-prev{margin-left:auto;margin-right:1.1em;font-size:11px;letter-spacing:.09em;opacity:.68;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:opacity .18s ease}",
   ".hrh-prev:hover,.hrh-prev:focus-visible{opacity:1}",
@@ -320,9 +320,13 @@ export default function HelixRibbonHero({
       const base = 0.925
       const lead1 = l1.querySelector("[data-lead]") as HTMLElement | null
       const o2 = lead1 ? lead1.offsetWidth / 100 : 0.5
-      const pw = cap * 0.8
-      const gap = 0.06
-      const lg = cap * 0.1
+      // phones: the portrait keeps its shape and its place on the cap line, but
+      // is scaled up with the headline so the face reads, and the gap before it
+      // is a fixed share of the portrait width instead of a hairline.
+      const portScale = mobile ? 1.25 : 1
+      const pw = cap * 0.8 * portScale
+      const gap = mobile ? pw * 0.3 : 0.06
+      const lg = cap * (mobile ? 0.45 : 0.1)
       const bw = Math.max(w1 / 100 + gap + pw, o2 + w2 / 100)
       const bh = cap * 2 + lg
       // fit to the stage with a real gutter, then check the ink the browser
@@ -352,7 +356,7 @@ export default function HelixRibbonHero({
       L.l1x = left
       L.l2x = left + o2 * f
       port.style.width = px((pw * f) / s)
-      port.style.height = px(capH / s)
+      port.style.height = px((capH * portScale) / s)
       port.dataset.x = String((left + (w1 / 100 + gap) * f) / s)
       port.dataset.y = String(topY / s)
       // the count sits on the second line's baseline, left of it (under it on phones)
