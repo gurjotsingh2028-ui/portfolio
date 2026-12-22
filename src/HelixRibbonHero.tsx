@@ -146,6 +146,7 @@ const CSS = [
   ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
   ".hrh-ch{display:inline-block}",
   ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;background:#1c1c1c}",
+  "@media (max-width:719px){.hrh-port{border-radius:10px}}",
   ".hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-count,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}",
   ".hrh-root[data-ready=true] .hrh-ch{animation:hrh-rise .7s cubic-bezier(.2,.75,.2,1) both}",
   ".hrh-root[data-ready=true] .hrh-port{animation:hrh-port .8s cubic-bezier(.2,.75,.2,1) .32s both}",
@@ -175,7 +176,7 @@ const CSS = [
   "@keyframes hrh-rise{from{transform:translateY(60%);filter:blur(12px);opacity:0}60%{opacity:1}to{transform:none;filter:blur(0);opacity:1}}",
   "@keyframes hrh-port{from{clip-path:inset(0 0 100% 0);filter:blur(8px)}to{clip-path:inset(0 0 0 0);filter:blur(0)}}",
   "@keyframes hrh-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
-  "@media (max-width:719px){.hrh-nav{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:'brand . email' 'links links prev';align-items:center;column-gap:12px;row-gap:4px}.hrh-brand{grid-area:brand}.hrh-nav>a:last-child{grid-area:email;justify-self:end}.hrh-prev{grid-area:prev;justify-self:end;margin:0;font-size:10px;letter-spacing:.08em}.hrh-links{grid-area:links;justify-self:start;position:static;transform:none;display:flex;gap:.7em;font-size:12px;letter-spacing:.05em;white-space:nowrap}.hrh-foot{bottom:auto;top:calc(50% + 11vh);display:block;padding-top:0}.hrh-hint{display:none}.hrh-nav a:not(.hrh-brand){min-height:40px;padding:0 2px}}",
+  "@media (max-width:719px){.hrh-nav{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:'brand . email' 'links links prev';align-items:center;column-gap:12px;row-gap:4px}.hrh-brand{grid-area:brand}.hrh-nav>a:last-child{grid-area:email;justify-self:end}.hrh-prev{grid-area:prev;justify-self:end;margin:0;font-size:10px;letter-spacing:.08em}.hrh-links{grid-area:links;justify-self:start;position:static;transform:none;display:flex;gap:.7em;font-size:12px;letter-spacing:.05em;white-space:nowrap}.hrh-foot{bottom:calc(var(--hrh-g) * .9);top:calc(50% + 15vh);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding-top:0}.hrh-hint{display:block}.hrh-nav a:not(.hrh-brand){min-height:40px;padding:0 2px}}",
   "@media (prefers-reduced-motion:reduce){.hrh-root[data-ready=true] .hrh-ch,.hrh-root[data-ready=true] .hrh-port,.hrh-root[data-ready=true] .hrh-fade{animation:none}}",
 ].join("")
 
@@ -323,11 +324,13 @@ export default function HelixRibbonHero({
       // phones: the portrait keeps its shape and its place on the cap line, but
       // is scaled up with the headline so the face reads, and the gap before it
       // is a fixed share of the portrait width instead of a hairline.
-      const portScale = mobile ? 1.25 : 1
+      const portScale = mobile ? 1.75 : 1
       const pw = cap * 0.8 * portScale
-      const gap = mobile ? pw * 0.3 : 0.06
-      const lg = cap * (mobile ? 0.45 : 0.1)
-      const bw = Math.max(w1 / 100 + gap + pw, o2 + w2 / 100)
+      const gap = 0.06
+      const lg = cap * (mobile ? 0.2 : 0.1)
+      // on phones the portrait sits above the headline instead of inside the
+      // first line, so the line is measured without it
+      const bw = mobile ? Math.max(w1 / 100, o2 + w2 / 100) : Math.max(w1 / 100 + gap + pw, o2 + w2 / 100)
       const bh = cap * 2 + lg
       // fit to the stage with a real gutter, then check the ink the browser
       // actually rendered and shrink again until it clears the viewport. The
@@ -355,10 +358,19 @@ export default function HelixRibbonHero({
       }
       L.l1x = left
       L.l2x = left + o2 * f
-      port.style.width = px((pw * f) / s)
-      port.style.height = px((capH * portScale) / s)
-      port.dataset.x = String((left + (w1 / 100 + gap) * f) / s)
-      port.dataset.y = String(topY / s)
+      const portW = pw * f
+      const portH = capH * portScale
+      port.style.width = px(portW / s)
+      port.style.height = px(portH / s)
+      if (mobile) {
+        // phones: the portrait is its own block, aligned to the headline gutter
+        // and sitting just above the cap line, never inside the words
+        port.dataset.x = String(left / s)
+        port.dataset.y = String((topY - 22 - portH) / s)
+      } else {
+        port.dataset.x = String((left + (w1 / 100 + gap) * f) / s)
+        port.dataset.y = String(topY / s)
+      }
       // the count sits on the second line's baseline, left of it (under it on phones)
       const ch = countEl.offsetHeight
       const baseline2 = topY + capH * 2 + lg * f
