@@ -255,9 +255,21 @@ function Section({ id, title, children }: { id: string; title: string; children:
 }
 
 export default function App() {
+  // Phones get a shorter hero scroll: the same sequence plays over three
+  // screens instead of five, so the page does not sit on an empty stage.
+  const [heroScreens, setHeroScreens] = React.useState(5)
+  React.useEffect(() => {
+    const mq = window.matchMedia('(max-width: 719px)')
+    const apply = () => setHeroScreens(mq.matches ? 3 : 5)
+    apply()
+    mq.addEventListener('change', apply)
+    return () => mq.removeEventListener('change', apply)
+  }, [])
+
   return (
     <main style={{ width: '100%' }}>
       <HelixRibbonHero
+        screens={heroScreens}
         greeting="Hey, I'm"
         name="Gurjot Singh"
         portrait="img/portrait.webp"
