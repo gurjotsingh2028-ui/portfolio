@@ -263,7 +263,7 @@ export default function HelixRibbonHero({
 
     // ---- layout, redone on resize and when the fonts land ----
     const L = {
-      W: 0, H: 0, R: 0, cw: 0, ch: 0, pitch: 0, dTheta: 0, persp: 0, zHead: 0,
+      W: 0, H: 0, R: 0, cw: 0, ch: 0, pitch: 0, dTheta: 0, persp: 0, zHead: 0, mobile: false,
       l1x: 0, l2x: 0, cols: 3, slot: [] as { x: number; y: number }[], tw: 0, th: 0, gridH: 0, top: 0, g: 0,
     }
     const layout = () => {
@@ -273,6 +273,7 @@ export default function HelixRibbonHero({
       L.W = W
       L.H = H
       const mobile = W < 720
+      L.mobile = mobile
       const g = parseFloat(getComputedStyle(foot).paddingLeft) || 24
       L.g = g
 
@@ -417,14 +418,14 @@ export default function HelixRibbonHero({
       // headline + chrome
       const hd = headline(p)
       const out = calm ? 1 - seg(p, PHASE.calmOut[0], PHASE.calmOut[1]) : 1
-      const shift = W * 0.95
+      const shift = L.mobile ? 0 : W * 0.95
       const z = L.zHead
       const s = L.persp / (L.persp - z)
       const setHead = (el: HTMLElement, dx: number) => {
         const x = Number(el.dataset.x) + dx / s
         const y = Number(el.dataset.y)
         el.style.transform = "translate3d(" + px(x) + "," + px(y) + "," + px(z) + ")"
-        el.style.opacity = calm ? String(out) : hd.gone ? "0" : "1"
+        el.style.opacity = calm ? String(out) : hd.gone ? "0" : L.mobile ? String(1 - hd.l1) : "1"
       }
       setHead(l1, calm ? 0 : hd.l1 * shift)
       setHead(port, calm ? 0 : hd.l1 * shift)
